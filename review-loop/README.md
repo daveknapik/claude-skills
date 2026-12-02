@@ -32,8 +32,8 @@ one fix-review round, and hands back a short summary.
 | Depth | Recommended when | Round 1 (model) | Toolkit adds (session model by default) | Round 2 (model) |
 | --- | --- | --- | --- | --- |
 | small | ≤ 5 files, ≤ ~150 lines, no risk path, no new non-test module | unguided (fable) | none | correctness (opus) |
-| normal | no risk path | conformance (opus), correctness (fable), security (opus), unguided (opus) | silent-failure-hunter, comment-analyzer when relevant | correctness (opus) |
-| deep | any risk path | same four | normal's two, plus pr-test-analyzer, type-design-analyzer when relevant | correctness (opus), plus security (opus) if a fix touched a risk path |
+| normal | no risk path | conformance (opus), correctness (fable), security (opus), unguided (opus) | silent-failure-hunter, comment-analyzer, pr-test-analyzer when relevant | correctness (opus) |
+| deep | any risk path | same four | normal's three, plus type-design-analyzer when relevant | correctness (opus), plus security (opus) if a fix touched a risk path |
 
 At every depth, `small` included, two more lenses join when relevant, both on opus:
 **coherence** when the change is mostly prose or is instructions (a skill, runbook or prompt), and

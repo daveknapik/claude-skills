@@ -111,8 +111,8 @@ model. If every reviewer resolves to `sonnet` (or `haiku`), add the warning line
 | Depth | Recommend when | Round 1 | Toolkit adds | Round 2 |
 | --- | --- | --- | --- | --- |
 | small | ≤ 5 files, ≤ ~150 changed lines, no risk path, no new non-test module | unguided | none | correctness (`round2`) |
-| normal | anything else without a risk path | conformance, correctness, security, unguided | `silent-failure-hunter`, `comment-analyzer` when relevant | correctness |
-| deep | any risk-path match | same four | normal's two, plus `pr-test-analyzer`, `type-design-analyzer` when relevant | correctness, plus security if an applied fix touched a risk path |
+| normal | anything else without a risk path | conformance, correctness, security, unguided | `silent-failure-hunter`, `comment-analyzer`, `pr-test-analyzer` when relevant | correctness |
+| deep | any risk-path match | same four | normal's three, plus `type-design-analyzer` when relevant | correctness, plus security if an applied fix touched a risk path |
 
 At **every** depth, `small` included, add these lenses when they are relevant. They exist because a small
 change to instructions can be wrong in ways no other lens looks for, and size does not predict that.
@@ -135,7 +135,7 @@ Relevance is read from the patch (added and removed lines) and the changed-file 
 | --- | --- | --- | --- |
 | `silent-failure-hunter` | the patch adds or changes `try`/`except`/`catch`, a default or fallback return, a retry, or error logging | normal, deep | `SFH` |
 | `comment-analyzer` | the patch touches `docs/**` or any `*.md`, or adds or changes comments or docstrings | normal, deep | `CMT` |
-| `pr-test-analyzer` | tests changed, or non-test code changed with no test change | deep | `TEST` |
+| `pr-test-analyzer` | non-test code changed (with or without test changes) | normal, deep | `TEST` |
 | `type-design-analyzer` | a new model, dataclass, schema or typed record is added, or a matched profile risk row names it | deep | `TYPE` |
 | `code-reviewer` | only when the profile lists it in `toolkit_extra` | as listed | `CR` |
 
@@ -415,6 +415,12 @@ Rules:
 - **Siblings.** After writing each fix, search the changed files for the same command, flag, name,
   pattern or phrase it corrected, and fix every other occurrence in the same row. A wrong flag on one
   call is usually wrong on the call next to it.
+- **Test map.** Reviewers cannot run tests; you can. Take the correctness report's
+  `## Behaviour to test map`. With the working tree clean (everything committed), for each behaviour
+  marked tested: remove or change it in the working tree, run the named test, record whether it failed,
+  then `git restore` the file and confirm `git status` is clean. A behaviour whose test still passes is
+  untested: add it as an `NC-correctness-<nn>` row. Siblings apply here too: when one test gap is
+  confirmed, check every other behaviour in the map for the same gap before the batched question.
 - **Not checked.** Read every reviewer's `Not checked` list before the batched question. For each item
   that rests on a fact you can check and the reviewers could not (other repos, CI runs, cloud reads,
   chat, a CLI's `--help`), check it now, read-only, and record the result as a ledger row with id
