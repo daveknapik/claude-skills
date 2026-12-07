@@ -414,13 +414,23 @@ Rules:
   with the reason.
 - **Siblings.** After writing each fix, search the changed files for the same command, flag, name,
   pattern or phrase it corrected, and fix every other occurrence in the same row. A wrong flag on one
-  call is usually wrong on the call next to it.
+  call is usually wrong on the call next to it. Search the PR body too (`gh pr view --json body`), and
+  any other text you edited during the run (plan, ticket comment, earlier summary): a sentence written
+  there in round 1 describes the code as it was then, and a later fix makes it false without touching a
+  changed file.
 - **Test map.** Reviewers cannot run tests; you can. Take the correctness report's
   `## Behaviour to test map`. With the working tree clean (everything committed), for each behaviour
   marked tested: remove or change it in the working tree, run the named test, record whether it failed,
   then `git restore` the file and confirm `git status` is clean. A behaviour whose test still passes is
   untested: add it as an `NC-correctness-<nn>` row. Siblings apply here too: when one test gap is
   confirmed, check every other behaviour in the map for the same gap before the batched question.
+  A test that parses a file (a regex or text scan over a workflow, config or manifest) is also checked
+  through its input: change a copy of the file it reads in ways the file's format allows, and confirm
+  the test fails on each one that breaks the rule it guards. Include at least one change no reviewer
+  named, from this list: the target line after a comment line, after a blank line, with a trailing
+  comment, quoted, indented differently, and a second block of the same kind (a second job, a second
+  entry). A test checked only on the case the reviewer described is not checked. This applies to tests
+  you add from a finding as much as to the author's.
 - **Not checked.** Read every reviewer's `Not checked` list before the batched question. For each item
   that rests on a fact you can check and the reviewers could not (other repos, CI runs, cloud reads,
   chat, a CLI's `--help`), check it now, read-only, and record the result as a ledger row with id
@@ -499,6 +509,10 @@ Write `RUN/summary.md` and print it. Follow the user's reporting rules:
 - If round-2 adjudication changed any file, those changes have had no review: make the first ask "Run
   `/review-loop fix` to review the <n> changes made after round 2", not a request to accept them
   unreviewed.
+- If a PR exists, re-read its body now (`gh pr view --json body`) and check each sentence that describes
+  the change (what a file now does, which cases a test covers, which paths a doc names) against
+  `final.patch`. A sentence the final diff contradicts is an ask: "Approve PR text" with the corrected
+  sentence.
 
 Set `step: done` and `retro: pending`, then run Step 5.
 

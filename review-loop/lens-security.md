@@ -27,6 +27,11 @@ any infrastructure, permission, CI or migration files the diff touches or refere
    safeguard less sensitive must say what it stops catching.
 6. **After deploy.** Manual steps the diff implies (secret, env var, permission grant, backfill, alarm
    wiring, dependency install) that nothing writes down.
+7. **States in between.** When the change takes effect in steps (merge, then a hand deploy, a setting,
+   a migration, a rotation), list the states between merge and the last step: old live resource with
+   the new code or template, new setting with old code. Walk each runbook, recovery or re-creation
+   procedure the diff touches or relies on through each state, including procedures written as
+   history. Does any of them leave the old, weaker configuration in place while reporting success?
 
 ## Signals
 
@@ -38,3 +43,4 @@ any infrastructure, permission, CI or migration files the diff touches or refere
 | Unsafe migration | Rollback does not restore the prior state, data is dropped, or irreversibility is unmarked. |
 | Quieter safeguard | Threshold raised, window widened, check skipped, with no statement of what stops being caught. |
 | Undocumented manual step | Production needs a human action after deploy that no ticket or PR section lists. |
+| Silent in-between state | A procedure run between merge and the last hand step succeeds but leaves the old configuration live. |

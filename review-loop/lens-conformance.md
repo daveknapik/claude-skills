@@ -30,6 +30,11 @@ none) and the diff's own stated intent, and say so in `Not checked`.
    unverified. "Verified" or a restatement of the ticket is not a check.
 6. **After deploy.** Which manual steps does the diff need (secret, env var, permission grant, backfill,
    data fix, alarm wiring, config flag) that the ticket or plan does not list?
+7. **Removed ways of working.** If the change refuses or removes something people do today (a branch
+   that may deploy, an environment, a command, a manual step), who uses it and how often, measured from
+   history where you can read it (`git log`, workflow files, docs that describe the practice)? Does the
+   changed text say where that work goes now? "Refused" with no "instead" is a finding, and so is a
+   doc that still describes the old practice.
 
 ## Signals
 
@@ -40,4 +45,5 @@ none) and the diff's own stated intent, and say so in `Not checked`.
 | Premise false | Code or data contradicts a claim the ticket or plan rests on. Label `premise`. |
 | Premise unchecked | The change rests on a runtime claim nobody reran. |
 | Missing post-deploy step | The diff cannot work in production until someone does something the ticket does not say. |
+| No "instead" | The change refuses a practice people use, and no text says where that work goes now. |
 | Plan absent | No plan file; state it in the header and review against the ticket. |
