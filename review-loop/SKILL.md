@@ -411,7 +411,11 @@ Rules:
   command it adds or changes, exactly as written, against the real source: on a current record and on
   a record from each older era the text applies to. A command checked only on the record at hand is
   not checked; fixes are where new mistakes enter. If you cannot run it, the fix is `pending-gate`
-  with the reason.
+  with the reason. The same applies to every claim a fix adds about what a control prevents,
+  including clauses taken from another reviewer's fix under the duplicates rule: before applying it,
+  test it against the party the control is meant to stop (can they change its input?) and against
+  each older ref the text covers. A clause that fails either test is dropped from the union, with the
+  reason in the row.
 - **Siblings.** After writing each fix, search the changed files for the same command, flag, name,
   pattern or phrase it corrected, and fix every other occurrence in the same row. A wrong flag on one
   call is usually wrong on the call next to it. Search the PR body too (`gh pr view --json body`), and

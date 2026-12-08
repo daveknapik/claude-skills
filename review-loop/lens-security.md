@@ -32,6 +32,12 @@ any infrastructure, permission, CI or migration files the diff touches or refere
    the new code or template, new setting with old code. Walk each runbook, recovery or re-creation
    procedure the diff touches or relies on through each state, including procedures written as
    history. Does any of them leave the old, weaker configuration in place while reporting success?
+8. **What a check stops.** For any code or text that says a check refuses, blocks or prevents
+   something, name who controls the input the check reads. If the party being refused controls it
+   (the workflow file on their own branch or an old tag, a client-supplied header, a config they can
+   edit), the check does not stop them. Test the claim against an edited copy and against the oldest
+   ref or record that can still run (tags, release branches, old clients), not only against
+   REVIEW_REF.
 
 ## Signals
 
@@ -44,3 +50,4 @@ any infrastructure, permission, CI or migration files the diff touches or refere
 | Quieter safeguard | Threshold raised, window widened, check skipped, with no statement of what stops being caught. |
 | Undocumented manual step | Production needs a human action after deploy that no ticket or PR section lists. |
 | Silent in-between state | A procedure run between merge and the last hand step succeeds but leaves the old configuration live. |
+| Check the actor controls | A doc or guard says X is refused, but the refused party chooses what the check reads, or older refs skip it. |
